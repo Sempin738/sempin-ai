@@ -11,6 +11,7 @@ const crypto = require("crypto");
 const path = require("path");
 
 const app = express();
+app.set("trust proxy", 1);
 const db = new Database(process.env.DATABASE_FILE || "./sempin.sqlite");
 db.pragma("journal_mode = WAL");
 db.exec(`
