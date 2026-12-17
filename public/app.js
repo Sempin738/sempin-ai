@@ -1,7 +1,7 @@
 let mode="login",currentUser=null;
 const $=id=>document.getElementById(id);
 function msg(id,text){$(id).textContent=text}
-async function api(url,body){const r=await fetch(url,{method:body?"POST":"GET",headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(body):undefined});const d=await r.json();if(!r.ok)throw Error(d.error||"Request failed");return d}
+async function api(url,body){const r=await fetch(url,{credentials:"same-origin",method:body?"POST":"GET",headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(body):undefined});const d=await r.json();if(!r.ok)throw Error(d.error||"Request failed");return d}
 function showApp(user){currentUser=user;$("authCard").hidden=true;$("studio").hidden=false;$("plans").hidden=false;$("history").hidden=false;$("logout").hidden=false;refreshUser(user)}
 function refreshUser(user){$("credits").textContent=`${user.credits} VIDEO CREDITS`;currentUser=user}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));$("authTitle").textContent=mode==="login"?"अपने अकाउंट में लॉगिन करें":"Sempin AI अकाउंट बनाएं";$("authSubmit").textContent=mode==="login"?"Login":"Create account"});
